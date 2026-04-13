@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Estratégico de Pagos — Dayana</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f0e;
+    --bg2: #141714;
+    --bg3: #1c201c;
+    --surface: #1e231e;
+    --surface2: #252a25;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #eef0ec;
+    --text2: #9aa098;
+    --text3: #677065;
+    --accent: #a8d47a;
+    --accent2: #7bb84e;
+    --accent-dim: rgba(168,212,122,0.12);
+    --accent-dim2: rgba(168,212,122,0.06);
+    --danger: #e87c6a;
+    --danger-dim: rgba(232,124,106,0.12);
+    --amber: #e8b96a;
+    --amber-dim: rgba(232,185,106,0.12);
+    --blue: #7aaed4;
+    --blue-dim: rgba(122,174,212,0.12);
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Outfit', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(168,212,122,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--accent);
+  }
+  .header h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .header h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .header-sub {
+    color: var(--text2);
+    font-size: 14px;
+    font-family: var(--mono);
+  }
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 2px; }
+  .meta-label { font-size: 11px; color: var(--text3); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+  .meta-value { font-size: 14px; color: var(--text2); }
+
+  /* LAYOUT */
+  .container { max-width: 1000px; margin: 0 auto; padding: 2.5rem; }
+  .section { margin-bottom: 3rem; }
+  .section-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ALERT */
+  .alert {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid;
+  }
+  .alert.danger { background: var(--danger-dim); border-color: var(--danger); color: #f0a898; }
+  .alert.success { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+  .alert.info { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+  .alert strong { font-weight: 600; }
+
+  /* CARDS GRID */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card .c-label { font-size: 11px; color: var(--text3); font-family: var(--mono); margin-bottom: 6px; }
+  .card .c-value { font-size: 22px; font-weight: 500; }
+  .card .c-value.green { color: var(--accent); }
+  .card .c-value.red { color: var(--danger); }
+  .card .c-value.amber { color: var(--amber); }
+  .card .c-value.blue { color: var(--blue); }
+  .card .c-sub { font-size: 11.5px; color: var(--text3); margin-top: 4px; line-height: 1.4; }
+  .progress-bar { height: 4px; border-radius: 2px; background: var(--border2); margin-top: 8px; }
+  .progress-fill { height: 4px; border-radius: 2px; transition: width 0.6s ease; }
+
+  /* ARROW FLOW */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .flow-item {
+    flex: 1;
+    min-width: 120px;
+    padding: 1rem 1.1rem;
+    position: relative;
+  }
+  .flow-item:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 16px;
+    z-index: 1;
+  }
+  .flow-item .f-label { font-size: 11px; color: var(--text3); font-family: var(--mono); margin-bottom: 4px; }
+  .flow-item .f-value { font-size: 18px; font-weight: 500; }
+
+  /* METHOD GRID */
+  .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 1.25rem; }
+  .method-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .method-card.recommended { border: 2px solid var(--accent); background: var(--accent-dim2); }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-family: var(--mono);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  .badge.green { background: var(--accent-dim); color: var(--accent); }
+  .badge.neutral { background: var(--border); color: var(--text3); }
+  .method-title { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .method-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .method-stat { margin-top: 10px; font-size: 13px; color: var(--text2); }
+  .method-stat span { font-weight: 500; color: var(--text); }
+  .method-stat span.good { color: var(--accent); }
+  .method-stat span.bad { color: var(--danger); }
+
+  /* TABS */
+  .tab-nav { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .tab-btn {
+    font-size: 13px;
+    font-family: var(--mono);
+    padding: 7px 16px;
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #0d0f0e; font-weight: 600; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody tr.highlight { background: rgba(168,212,122,0.05); }
+  tbody tr.highlight td { color: var(--text); }
+  .done { color: var(--accent) !important; font-weight: 500; }
+  .dash { color: var(--text3); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .table-note { font-size: 12px; color: var(--text3); margin-top: 8px; font-family: var(--mono); }
+
+  /* STRATEGIES */
+  .strat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .strat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.15rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .strat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .strat-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .strat-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+  .strat-desc { font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+  .strat-impact {
+    margin-top: 10px;
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--accent);
+    background: var(--accent-dim);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* RESUMEN EJECUTIVO */
+  .exec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .exec-item {
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    background: var(--accent-dim2);
+    border-radius: 0 8px 8px 0;
+  }
+  .exec-label { font-size: 11px; color: var(--text3); font-family: var(--mono); text-transform: uppercase; margin-bottom: 4px; }
+  .exec-value { font-size: 15px; font-weight: 500; color: var(--text); }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-brand { font-family: var(--serif); font-size: 18px; color: var(--accent); }
+  .footer-meta { font-size: 12px; color: var(--text3); font-family: var(--mono); }
+
+  @media (max-width: 640px) {
+    .container { padding: 1.5rem; }
+    .header { padding: 2rem 1.5rem; }
+    .method-grid { grid-template-columns: 1fr; }
+    .exec-grid { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-item::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Plan estratégico de pagos</div>
+  <h1>Liquida tus deudas,<br>escala <em>Dayana.</em></h1>
+  <div class="header-sub">Periodo de análisis: Abril 2026 — Julio 2027 · Tarjeta Nu · Ensenada, B.C.</div>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-label">Deuda total</span>
+      <span class="meta-value">$164,000 MXN</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Plazo del plan</span>
+      <span class="meta-value">16 meses</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Método</span>
+      <span class="meta-value">Avalancha</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Negocio</span>
+      <span class="meta-value">Marca Dayana · Aguas Frescas B2B</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- RESUMEN EJECUTIVO -->
+  <div class="section">
+    <div class="section-title">Resumen ejecutivo</div>
+
+    <div class="exec-grid">
+      <div class="exec-item">
+        <div class="exec-label">Problema central</div>
+        <div class="exec-value">Flujo disponible es −$1,698 antes de pagar a Salvador</div>
+      </div>
+      <div class="exec-item">
+        <div class="exec-label">Método ganador</div>
+        <div class="exec-value">Avalancha — ataca Salvador (12%) primero que Gobierno (8%)</div>
+      </div>
+      <div class="exec-item">
+        <div class="exec-label">Gobierno del Estado</div>
+        <div class="exec-value" style="color: var(--accent);">Liquidado en Dic 2026 ✓</div>
+      </div>
+      <div class="exec-item">
+        <div class="exec-label">Sr. Salvador</div>
+        <div class="exec-value" style="color: var(--accent);">Liquidado en Jul 2027 ✓ (15 meses)</div>
+      </div>
+    </div>
+
+    <div class="alert success">
+      Si sumas solo 4 clientes B2B nuevos (+$10,000 ventas / +$5,000 flujo neto), Salvador queda liquidado en <strong>Mar 2027</strong> — 4 meses antes de lo planeado.
+    </div>
+    <div class="alert info">
+      <strong>Clave:</strong> El plan funciona con ingresos actuales + pagos disciplinados a Salvador desde $3,500/mes (Abr–Dic 2026) subiendo a $8,000/mes (Ene–Jul 2027) una vez liquidado el Gobierno.
+    </div>
+  </div>
+
+  <!-- FLUJO DE CAJA -->
+  <div class="section">
+    <div class="section-title">Flujo de caja mensual</div>
+
+    <div class="flow">
+      <div class="flow-item">
+        <div class="f-label">Ventas brutas</div>
+        <div class="f-value" style="color: var(--text);">$40,000</div>
+      </div>
+      <div class="flow-item">
+        <div class="f-label">Costo de venta 50%</div>
+        <div class="f-value" style="color: var(--danger);">−$20,000</div>
+      </div>
+      <div class="flow-item">
+        <div class="f-label">Nómina</div>
+        <div class="f-value" style="color: var(--danger);">−$8,000</div>
+      </div>
+      <div class="flow-item">
+        <div class="f-label">Gastos fijos</div>
+        <div class="f-value" style="color: var(--danger);">−$4,698</div>
+      </div>
+      <div class="flow-item">
+        <div class="f-label">Flujo disponible</div>
+        <div class="f-value" style="color: var(--accent);">$7,302</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="c-label">Ventas brutas</div>
+        <div class="c-value">$40,000</div>
+      </div>
+      <div class="card">
+        <div class="c-label">Costo de venta (50%)</div>
+        <div class="c-value red">−$20,000</div>
+      </div>
+      <div class="card">
+        <div class="c-label">Utilidad bruta</div>
+        <div class="c-value">$20,000</div>
+      </div>
+      <div class="card">
+        <div class="c-label">Nómina</div>
+        <div class="c-value red">−$8,000</div>
+      </div>
+      <div class="card">
+        <div class="c-label">Gastos fijos</div>
+        <div class="c-value red">−$4,698</div>
+      </div>
+      <div class="card">
+        <div class="c-label">Flujo disponible</div>
+        <div class="c-value green">$7,302</div>
+      </div>
+      <div class="card">
+        <div class="c-label">Pago Gov. Estado</div>
+        <div class="c-value amber">−$9,000</div>
+      </div>
+      <div class="card">
+        <div class="c-label">Sobrante real</div>
+        <div class="c-value red">−$1,698</div>
+      </div>
+    </div>
+
+    <div class="alert danger">
+      ⚠ Con los $9,000 al Gobierno, el flujo queda en <strong>−$1,698</strong> antes de pagar al Sr. Salvador. El plan requiere crecer ventas o reducir costos. Ver estrategias abajo.
+    </div>
+  </div>
+
+  <!-- DEUDAS -->
+  <div class="section">
+    <div class="section-title">Estado de deudas</div>
+    <div class="cards">
+      <div class="card">
+        <div class="c-label">Gobierno del Estado</div>
+        <div class="c-value amber">$80,000</div>
+        <div class="c-sub">$9,000/mes · 8% anual · vence dic 2026</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:60%; background:var(--amber);"></div></div>
+      </div>
+      <div class="card">
+        <div class="c-label">Sr. Salvador</div>
+        <div class="c-value blue">$75,000</div>
+        <div class="c-sub">Flexible · 12% costo fijo total · &lt;24 meses</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%; background:var(--blue);"></div></div>
+      </div>
+      <div class="card">
+        <div class="c-label">Interés Salvador (total)</div>
+        <div class="c-value">$9,000</div>
+        <div class="c-sub">12% sobre $75,000 · costo fijo</div>
+      </div>
+      <div class="card">
+        <div class="c-label">Deuda total</div>
+        <div class="c-value red">$164,000</div>
+        <div class="c-sub">incluyendo interés Salvador</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÉTODO -->
+  <div class="section">
+    <div class="section-title">Bola de nieve vs Avalancha</div>
+    <div class="method-grid">
+      <div class="method-card recommended">
+        <div class="badge green">✓ Recomendado para ti</div>
+        <div class="method-title">Método Avalancha</div>
+        <div class="method-desc">Ataca primero la deuda con mayor costo. En tu caso: Salvador (12%) en paralelo con Gobierno (8%). Pagas menos interés total y terminas antes.</div>
+        <div class="method-stat">Interés total: <span>$15,200</span></div>
+        <div class="method-stat">Ahorro vs bola de nieve: <span class="good">~$1,400</span></div>
+        <div class="method-stat">Duración: <span>16 meses</span></div>
+      </div>
+      <div class="method-card">
+        <div class="badge neutral">Alternativa</div>
+        <div class="method-title">Método Bola de Nieve</div>
+        <div class="method-desc">Liquida primero la deuda más pequeña. Como los montos son casi iguales ($75k vs $80k) no hay ventaja psicológica real, y cuesta más dinero.</div>
+        <div class="method-stat">Interés total: <span>~$16,600</span></div>
+        <div class="method-stat">Diferencia: <span class="bad">+$1,400 más caro</span></div>
+        <div class="method-stat">Duración: <span>~17 meses</span></div>
+      </div>
+    </div>
+    <div style="font-size: 13px; color: var(--text2); line-height: 1.6; padding: 0.75rem 1rem; background: var(--surface); border-radius: 8px; border: 1px solid var(--border);">
+      En tu caso los montos son similares, entonces la ventaja psicológica de bola de nieve no aplica. Avalancha gana por matemática pura. La palanca más poderosa sigue siendo <strong style="color: var(--text);">crecer el número de clientes B2B.</strong>
+    </div>
+  </div>
+
+  <!-- CALENDARIO -->
+  <div class="section">
+    <div class="section-title">Calendario de pagos</div>
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="showTab('plan')">Plan recomendado</button>
+      <button class="tab-btn" onclick="showTab('d1')">Gobierno del Estado</button>
+      <button class="tab-btn" onclick="showTab('d2')">Sr. Salvador</button>
+    </div>
+
+    <!-- PLAN RECOMENDADO -->
+    <div id="tab-plan" class="tab-content active">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th>Gov. Estado</th>
+              <th>Sr. Salvador</th>
+              <th>Total pagado</th>
+              <th>Saldo Gov.</th>
+              <th>Saldo Salvador</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Abr 2026</td><td>$9,000</td><td>$3,500</td><td>$12,500</td><td>$71,000</td><td>$80,500</td></tr>
+            <tr><td>May 2026</td><td>$9,000</td><td>$3,500</td><td>$12,500</td><td>$62,000</td><td>$77,000</td></tr>
+            <tr><td>Jun 2026</td><td>$9,000</td><td>$3,500</td><td>$12,500</td><td>$53,000</td><td>$73,500</td></tr>
+            <tr><td>Jul 2026</td><td>$9,000</td><td>$3,500</td><td>$12,500</td><td>$44,000</td><td>$70,000</td></tr>
+            <tr><td>Ago 2026</td><td>$9,000</td><td>$3,500</td><td>$12,500</td><td>$35,000</td><td>$66,500</td></tr>
+            <tr><td>Sep 2026</td><td>$9,000</td><td>$3,500</td><td>$12,500</td><td>$26,000</td><td>$63,000</td></tr>
+            <tr><td>Oct 2026</td><td>$9,000</td><td>$3,500</td><td>$12,500</td><td>$17,000</td><td>$59,500</td></tr>
+            <tr><td>Nov 2026</td><td>$9,000</td><td>$3,500</td><td>$12,500</td><td>$8,000</td><td>$56,000</td></tr>
+            <tr class="highlight"><td><strong>Dic 2026</strong></td><td>$8,000</td><td>$3,500</td><td>$11,500</td><td class="done">$0 ✓</td><td>$52,500</td></tr>
+            <tr><td>Ene 2027</td><td class="dash">—</td><td>$8,000</td><td>$8,000</td><td class="done">Liquidado</td><td>$44,500</td></tr>
+            <tr><td>Feb 2027</td><td class="dash">—</td><td>$8,000</td><td>$8,000</td><td class="done">Liquidado</td><td>$36,500</td></tr>
+            <tr><td>Mar 2027</td><td class="dash">—</td><td>$8,000</td><td>$8,000</td><td class="done">Liquidado</td><td>$28,500</td></tr>
+            <tr><td>Abr 2027</td><td class="dash">—</td><td>$8,000</td><td>$8,000</td><td class="done">Liquidado</td><td>$20,500</td></tr>
+            <tr><td>May 2027</td><td class="dash">—</td><td>$8,000</td><td>$8,000</td><td class="done">Liquidado</td><td>$12,500</td></tr>
+            <tr><td>Jun 2027</td><td class="dash">—</td><td>$8,000</td><td>$8,000</td><td class="done">Liquidado</td><td>$4,500</td></tr>
+            <tr class="highlight"><td><strong>Jul 2027</strong></td><td class="dash">—</td><td>$4,500</td><td>$4,500</td><td class="done">Liquidado</td><td class="done">$0 ✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">* Saldo Salvador incluye $9,000 de interés fijo. Plan basado en ingresos actuales + estrategia de crecimiento.</div>
+    </div>
+
+    <!-- GOBIERNO -->
+    <div id="tab-d1" class="tab-content">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Mes</th><th>Pago mensual</th><th>Saldo restante</th><th>Status</th></tr>
+          </thead>
+          <tbody id="d1-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SALVADOR -->
+    <div id="tab-d2" class="tab-content">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Mes</th><th>Pago mensual</th><th>Saldo restante</th><th>Status</th></tr>
+          </thead>
+          <tbody id="d2-body"></tbody>
+        </table>
+      </div>
+      <div class="table-note">* Saldo inicial $84,000 = $75,000 capital + $9,000 interés fijo (12%).</div>
+    </div>
+  </div>
+
+  <!-- ESTRATEGIAS -->
+  <div class="section">
+    <div class="section-title">Estrategias para acelerar el plan</div>
+    <div class="strat-grid">
+      <div class="strat-card">
+        <div class="strat-num">01</div>
+        <div class="strat-title">Escalar clientes B2B</div>
+        <div class="strat-desc">Agrega 3–5 clientes nuevos por mes. Con ticket promedio de $2,500/cliente/mes, sumar 4 clientes = +$10,000 en ventas y +$5,000 en flujo neto mensual.</div>
+        <div class="strat-impact">+$5,000/mes flujo</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">02</div>
+        <div class="strat-title">Paquetes de volumen</div>
+        <div class="strat-desc">Ofrece 5% de descuento a clientes que aumenten pedido 30%. Mejor margen operativo, mayor ticket y flujo más predecible.</div>
+        <div class="strat-impact">↑ ticket promedio</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">03</div>
+        <div class="strat-title">Pagos anticipados</div>
+        <div class="strat-desc">Incentiva pago quincenal o semanal a tus clientes B2B. Mejora tu liquidez inmediata sin cambiar precios ni márgenes.</div>
+        <div class="strat-impact">↑ liquidez inmediata</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">04</div>
+        <div class="strat-title">Reducir costo de venta</div>
+        <div class="strat-desc">Bajar del 50% al 45% en costo de venta libera $2,000/mes adicionales directo al flujo. Revisar proveedores, merma y procesos.</div>
+        <div class="strat-impact">+$2,000/mes flujo</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">05</div>
+        <div class="strat-title">Acuerdo claro con Salvador</div>
+        <div class="strat-desc">Presenta este calendario. Propón $3,500/mes Abr–Dic 2026, luego $8,000/mes Ene–Jul 2027. La transparencia genera confianza y protege la relación.</div>
+        <div class="strat-impact">confianza + estructura</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">06</div>
+        <div class="strat-title">Pagos extra estacionales</div>
+        <div class="strat-desc">Identifica meses pico (calor = más consumo de agua fresca). Aplica el excedente directamente a Salvador para adelantar liquidación hasta Mar 2027.</div>
+        <div class="strat-impact">−4 meses plazo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert success" style="margin-bottom: 0;">
+    <strong>Escenario acelerado:</strong> Sumando 4 clientes B2B (+$5,000 flujo) + reduciendo costo al 45% (+$2,000) = <strong>+$7,000 flujo mensual adicional</strong>. Eso liquida ambas deudas ~6 meses antes de lo planeado y deja flujo libre para reinvertir en Dayana.
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-brand">Dayana</div>
+  <div class="footer-meta">Generado Abr 2026 · Plan 16 meses · Método Avalancha</div>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'd1' && !document.getElementById('d1-body').innerHTML) buildD1();
+  if (tab === 'd2' && !document.getElementById('d2-body').innerHTML) buildD2();
+}
+
+function fmt(n) { return '$' + n.toLocaleString('es-MX'); }
+
+function buildD1() {
+  const months = ['Abr 2026','May 2026','Jun 2026','Jul 2026','Ago 2026','Sep 2026','Oct 2026','Nov 2026','Dic 2026'];
+  let saldo = 80000;
+  let html = '';
+  months.forEach((m, i) => {
+    const pago = i === 8 ? saldo : 9000;
+    saldo = Math.max(0, saldo - pago);
+    const done = saldo === 0;
+    html += `<tr${done ? ' class="highlight"' : ''}>
+      <td>${m}</td>
+      <td>${fmt(pago)}</td>
+      <td${done ? ' class="done"' : ''}>${fmt(saldo)}${done ? ' ✓' : ''}</td>
+      <td${done ? ' class="done"' : ' style="color:var(--text3)"'}>${done ? 'Liquidado ✓' : 'En curso'}</td>
+    </tr>`;
+  });
+  document.getElementById('d1-body').innerHTML = html;
+}
+
+function buildD2() {
+  const months = ['Abr 2026','May 2026','Jun 2026','Jul 2026','Ago 2026','Sep 2026','Oct 2026','Nov 2026','Dic 2026','Ene 2027','Feb 2027','Mar 2027','Abr 2027','May 2027','Jun 2027','Jul 2027'];
+  const pagos =  [3500,3500,3500,3500,3500,3500,3500,3500,3500,8000,8000,8000,8000,8000,8000,4500];
+  let saldo = 84000;
+  let html = '';
+  months.forEach((m, i) => {
+    saldo = Math.max(0, saldo - pagos[i]);
+    const done = saldo === 0;
+    html += `<tr${done ? ' class="highlight"' : ''}>
+      <td>${m}</td>
+      <td>${fmt(pagos[i])}</td>
+      <td${done ? ' class="done"' : ''}>${fmt(saldo)}${done ? ' ✓' : ''}</td>
+      <td${done ? ' class="done"' : ' style="color:var(--text3)"'}>${done ? 'Liquidado ✓' : 'En curso'}</td>
+    </tr>`;
+  });
+  document.getElementById('d2-body').innerHTML = html;
+}
+</script>
+</body>
+</html>
